@@ -185,29 +185,6 @@ document.addEventListener('DOMContentLoaded', () => {
     alert('AI Passport Token Claims copied to clipboard!');
   });
 
-  // Devpost Submission Renderer
-  const devpostContainer = document.getElementById('devpost-rendered-content');
-  if (devpostContainer && typeof DEVPOST_SUBMISSION_DATA !== 'undefined') {
-    devpostContainer.innerHTML = DEVPOST_SUBMISSION_DATA.map(sec => `
-      <div class="dp-section">
-        <h3><span>${sec.icon}</span> ${sec.title}</h3>
-        <div>${sec.content}</div>
-      </div>
-    `).join('');
-  }
-
-  // Copy Devpost Text Button
-  document.getElementById('btn-copy-devpost').addEventListener('click', () => {
-    let fullText = "=== DEVPOST SUBMISSION WRITEUP: AGENT-PASSPORT ===\n\n";
-    DEVPOST_SUBMISSION_DATA.forEach(sec => {
-      const tempDiv = document.createElement('div');
-      tempDiv.innerHTML = sec.content;
-      fullText += `${sec.icon} ${sec.title}\n${tempDiv.innerText}\n\n-----------------------------------\n\n`;
-    });
-    navigator.clipboard.writeText(fullText);
-    alert('Full Devpost Submission Document copied to clipboard!');
-  });
-
   // Initial UI Render
   refreshUI();
 });
